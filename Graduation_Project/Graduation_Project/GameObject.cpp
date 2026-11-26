@@ -6,7 +6,12 @@
 GameObject::GameObject(const std::string& name)
 	: m_name(name)
 {
-
+	m_transform.SetOnChanged(
+		[this]()
+		{
+			OnTransformChanged();
+		}
+	);
 }
 
 // オブジェクト名の取得
@@ -67,6 +72,7 @@ GameObject* GameObject::AddChild(std::unique_ptr<GameObject> child)
 
 	// 親オブジェクトを設定
 	child->SetParent(this);
+	child->MarkWorldMatrixDirty();
 
 	// 追加された子オブジェクトのポインタを取得
 	GameObject* childPtr = child.get();
@@ -101,6 +107,7 @@ bool GameObject::RemoveChild(GameObject* child)
 
 	// 親オブジェクトを解除
 	(*it)->SetParent(nullptr);
+	(*it)->MarkWorldMatrixDirty();
 
 	// 子オブジェクトをリストから削除
 	m_children.erase(it);
@@ -119,7 +126,54 @@ size_t GameObject::GetChildCount() const noexcept
 	return m_children.size();
 }
 
-Matrix4x4 GameObject::GetWorldMatrix() const
+Transform& GameObject::GetTransform() noexcept
 {
-	return Matrix4x4::CreateTransform(m_trans)
+	return m_transform;
+}
+
+const Transform& GameObject::GetTransform() const noexcept
+{
+	return m_transform;
+}
+
+const Matrix4x4& GameObject::GetWorldMatrix() const
+{
+	if (m_isWorldMatrixDirty)
+	{
+		const Matrix4x4 localMatrix =
+			Matrix4x4::CreateTransform(
+				m_transform.position,
+				m_transform.rotation,
+				m_transform.scale );
+		
+		if (m_parent == nullptr)
+		{
+			m_worldMatrix = localMatrix;
+		}
+		else
+		{
+			m_worldMatrix = m_parent->GetWorldMatrix() * localMatrix;
+		}
+
+		m_isWorldMatrixDirty = false;
+	}
+
+	return m_worldMatrix;
+}
+
+void GameObject::OnTransformChanged()
+{
+	printf("Transform Changed: %s\n", m_name.c_str());
+
+	MarkWorldMatrixDirty();
+}
+
+void GameObject::MarkWorldMatrixDirty()
+{
+	m_isWorldMatrixDirty = true;
+
+	for (const auto& child : m_children)
+	{
+		child->MarkWorldMatrixDirty();
+	}
 }

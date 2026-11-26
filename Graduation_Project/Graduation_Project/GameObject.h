@@ -4,6 +4,7 @@
 #include <memory>
 #include <string>
 
+#include "Transform.h"
 #include "Matrix4x4.h"
 
 class GameObject
@@ -71,7 +72,10 @@ public:
 	/// <returns></returns>
 	size_t GetChildCount() const noexcept;
 
-	Matrix4x4 GetWorldMatrix() const;
+	Transform& GetTransform() noexcept;
+	const Transform& GetTransform() const noexcept;
+
+	const Matrix4x4& GetWorldMatrix() const;
 
 private:
 	// オブジェクト名
@@ -80,4 +84,17 @@ private:
 	GameObject* m_parent = nullptr;
 	// 子オブジェクトのリスト
 	std::vector<std::unique_ptr<GameObject>> m_children;
+
+	Transform m_transform;
+
+	// ワールド行列の再計算が必要かどうか
+	mutable bool m_isWorldMatrixDirty = true;
+	// 計算済みのワールド行列を保持
+	mutable Matrix4x4 m_worldMatrix;
+	/// <summary>
+	/// GameObjectに変更通知を受け取る関数
+	/// </summary>
+	void OnTransformChanged();
+
+	void MarkWorldMatrixDirty();
 };

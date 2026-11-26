@@ -101,15 +101,15 @@ Matrix4x4 Matrix4x4::CreateRotationZ(float angle)
 
 Matrix4x4 Matrix4x4::CreateTransform(const Vector3& position,const Vector3& rotation,const Vector3& scale)
 {
-	const Matrix4x4 translationMatrix = CreateTranslation(position);
+	const Matrix4x4 translationMatrix	= CreateTranslation(position);
 
-	const Matrix4x4 rotationXMatrix = CreateRotationX(rotation.x);
+	const Matrix4x4 rotationXMatrix		= CreateRotationX(rotation.x);
 
-	const Matrix4x4 rotationYMatrix = CreateRotationY(rotation.y);
+	const Matrix4x4 rotationYMatrix		= CreateRotationY(rotation.y);
 
-	const Matrix4x4 rotationZMatrix = CreateRotationZ(rotation.z);
+	const Matrix4x4 rotationZMatrix		= CreateRotationZ(rotation.z);
 
-	const Matrix4x4 scaleMatrix = CreateScale(scale);
+	const Matrix4x4 scaleMatrix			= CreateScale(scale);
 
 	return translationMatrix * rotationZMatrix * rotationYMatrix * rotationXMatrix * scaleMatrix;
 }

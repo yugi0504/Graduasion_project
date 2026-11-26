@@ -9,33 +9,30 @@
 
 bool Game::Initialize()
 {
-    Scene scene;
+    auto parent = std::make_unique<GameObject>("Parent");
+    auto child = std::make_unique<GameObject>("Child");
 
-    auto player = std::make_unique<GameObject>("Player");
+    GameObject* childPtr = child.get();
 
-    GameObject* addedPlayer = scene.AddGameObject(std::move(player));
+    parent->AddChild(std::move(child));
 
-    assert(addedPlayer != nullptr);
+    // 初期位置を設定
+    parent->GetTransform().SetPosition({ 10.0f, 0.0f, 0.0f });
+    childPtr->GetTransform().SetPosition({ 5.0f, 0.0f, 0.0f });
 
-    assert(player == nullptr);
+    // 1回目のワールド行列取得
+    Matrix4x4 firstMatrix = childPtr->GetWorldMatrix();
+    printf("First World X: %f\n", firstMatrix.m[0][3]);
+    assert(std::abs(firstMatrix.m[0][3] - 15.0f) < 0.001f);
 
-    // 名前で検索
-    GameObject* foundPlayer = scene.FindGameObject("Player");
+    // 親の位置を変更
+    parent->GetTransform().SetPosition({ 20.0f, 0.0f, 0.0f });
 
-    assert(foundPlayer == addedPlayer);
+    // 2回目のワールド行列取得
+    Matrix4x4 secondMatrix = childPtr->GetWorldMatrix();
+    printf("Second World X: %f\n", secondMatrix.m[0][3]);
+    assert(std::abs(secondMatrix.m[0][3] - 25.0f) < 0.001f);
 
-    // 存在しない名前を検索
-    assert(scene.FindGameObject("Enemy") == nullptr);
-
-    // GameObjectを削除
-    bool removed = scene.RemoveGameObject(addedPlayer);
-
-    assert(removed);
-
-    // 削除後に検索できないことを確認
-    assert(scene.FindGameObject("Player") == nullptr);
-
-    // ゲーム固有の初期化処理
     return true;
 }
 

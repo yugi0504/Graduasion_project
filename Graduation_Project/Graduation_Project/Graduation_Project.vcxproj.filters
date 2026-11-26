@@ -43,6 +43,15 @@
     <Filter Include="Scene">
       <UniqueIdentifier>{29fc3c24-a0be-48fc-a80f-2422bf6b469d}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Transform">
+      <UniqueIdentifier>{2842cde5-993c-4bd6-a108-0ab3dfdcb20c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Matrix4x4">
+      <UniqueIdentifier>{c5408971-7199-4bb5-8e64-511877fd38f2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Vector3">
+      <UniqueIdentifier>{a383a4a0-ed89-430f-8b84-c20319b673af}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -69,11 +78,14 @@
     <ClCompile Include="Scene.cpp">
       <Filter>Scene</Filter>
     </ClCompile>
-    <ClCompile Include="Vector3.cpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClCompile>
     <ClCompile Include="Matrix4x4.cpp">
-      <Filter>ヘッダー ファイル</Filter>
+      <Filter>Matrix4x4</Filter>
+    </ClCompile>
+    <ClCompile Include="Vector3.cpp">
+      <Filter>Vector3</Filter>
+    </ClCompile>
+    <ClCompile Include="Transform.cpp">
+      <Filter>Transform</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -101,20 +113,23 @@
     <ClInclude Include="Debug.h">
       <Filter>Debug</Filter>
     </ClInclude>
-    <ClInclude Include="GameObject.h">
-      <Filter>GameObject</Filter>
-    </ClInclude>
     <ClInclude Include="IScene.h">
       <Filter>Scene</Filter>
     </ClInclude>
     <ClInclude Include="Scene.h">
       <Filter>Scene</Filter>
     </ClInclude>
-    <ClInclude Include="Vector3.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="Transform.h">
+      <Filter>Transform</Filter>
     </ClInclude>
     <ClInclude Include="Matrix4x4.h">
-      <Filter>ヘッダー ファイル</Filter>
+      <Filter>Matrix4x4</Filter>
+    </ClInclude>
+    <ClInclude Include="Vector3.h">
+      <Filter>Vector3</Filter>
+    </ClInclude>
+    <ClInclude Include="GameObject.h">
+      <Filter>GameObject</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
