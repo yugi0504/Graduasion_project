@@ -31,6 +31,24 @@ Matrix4x4 Matrix4x4::operator*(const Matrix4x4& other) const
 	return result;
 }
 
+Vector3 Matrix4x4::TransformPoint(const Vector3& point) const
+{
+	return {
+		m[0][0] * point.x + m[0][1] * point.y + m[0][2] * point.z + m[0][3],
+		m[1][0] * point.x + m[1][1] * point.y + m[1][2] * point.z + m[1][3],
+		m[2][0] * point.x + m[2][1] * point.y + m[2][2] * point.z + m[2][3]
+	};
+}
+
+Vector3 Matrix4x4::TransformDirection(const Vector3& direction) const
+{
+	return { 
+		m[0][0] * direction.x + m[0][1] * direction.y + m[0][2] * direction.z,
+		m[1][0] * direction.x + m[1][1] * direction.y + m[1][2] * direction.z,
+		m[2][0] * direction.x + m[2][1] * direction.y + m[2][2] * direction.z
+	};
+}
+
 Matrix4x4 Matrix4x4::CreateTranslation(const Vector3& position)
 {
 	Matrix4x4 matrix = Identity();

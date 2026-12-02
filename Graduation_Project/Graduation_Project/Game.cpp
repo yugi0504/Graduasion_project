@@ -9,29 +9,32 @@
 
 bool Game::Initialize()
 {
+    // 親オブジェクトを作成
     auto parent = std::make_unique<GameObject>("Parent");
+
+    // 子オブジェクトを作成
     auto child = std::make_unique<GameObject>("Child");
 
-    GameObject* childPtr = child.get();
+    // 親のTransformを設定
+    parent->GetTransform().SetPosition({ 10.0f, 0.0f, 0.0f });
+    parent->GetTransform().SetRotation({ 0.0f, 1.5707963f, 0.0f });
+    parent->GetTransform().SetScale({ 2.0f, 2.0f, 2.0f });
 
+    // 子のTransformを設定
+    child->GetTransform().SetPosition({ 5.0f, 0.0f, 0.0f });
+
+    // 親子関係を構築
     parent->AddChild(std::move(child));
 
-    // 初期位置を設定
-    parent->GetTransform().SetPosition({ 10.0f, 0.0f, 0.0f });
-    childPtr->GetTransform().SetPosition({ 5.0f, 0.0f, 0.0f });
+    // ワールド座標を取得
+    Vector3 worldPosition = parent->GetChildren()[0]->GetWorldPosition();
 
-    // 1回目のワールド行列取得
-    Matrix4x4 firstMatrix = childPtr->GetWorldMatrix();
-    printf("First World X: %f\n", firstMatrix.m[0][3]);
-    assert(std::abs(firstMatrix.m[0][3] - 15.0f) < 0.001f);
-
-    // 親の位置を変更
-    parent->GetTransform().SetPosition({ 20.0f, 0.0f, 0.0f });
-
-    // 2回目のワールド行列取得
-    Matrix4x4 secondMatrix = childPtr->GetWorldMatrix();
-    printf("Second World X: %f\n", secondMatrix.m[0][3]);
-    assert(std::abs(secondMatrix.m[0][3] - 25.0f) < 0.001f);
+    printfDx(
+        "World Position: X=%f, Y=%f, Z=%f\n",
+        worldPosition.x,
+        worldPosition.y,
+        worldPosition.z
+    );
 
     return true;
 }

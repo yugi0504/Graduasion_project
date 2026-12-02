@@ -1,4 +1,5 @@
 #include "GameObject.h"
+#include "DxLib.h"
 #include <utility>
 #include <algorithm>
 
@@ -163,8 +164,6 @@ const Matrix4x4& GameObject::GetWorldMatrix() const
 
 void GameObject::OnTransformChanged()
 {
-	printf("Transform Changed: %s\n", m_name.c_str());
-
 	MarkWorldMatrixDirty();
 }
 
@@ -176,4 +175,9 @@ void GameObject::MarkWorldMatrixDirty()
 	{
 		child->MarkWorldMatrixDirty();
 	}
+}
+
+Vector3 GameObject::GetWorldPosition() const
+{
+	return GetWorldMatrix().TransformPoint({});
 }

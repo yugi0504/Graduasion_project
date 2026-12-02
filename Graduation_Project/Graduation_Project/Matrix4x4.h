@@ -8,6 +8,8 @@ struct Matrix4x4
 
 	Matrix4x4 operator*(const Matrix4x4& other) const;
 
+	Vector3 TransformPoint(const Vector3& point) const;
+	Vector3 TransformDirection(const Vector3& direction) const;
 
 	static Matrix4x4 Identity();
 	static Matrix4x4 CreateTranslation(const Vector3& position);

@@ -77,6 +77,8 @@ public:
 
 	const Matrix4x4& GetWorldMatrix() const;
 
+	Vector3 GetWorldPosition() const;
+
 private:
 	// オブジェクト名
 	std::string m_name;

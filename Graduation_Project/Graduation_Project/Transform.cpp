@@ -1,4 +1,5 @@
 #include "Transform.h"
+#include "Dxlib.h"
 
 void Transform::SetPosition(const Vector3& value)
 {
@@ -25,8 +26,8 @@ void Transform::SetOnChanged(std::function<void()> callback)
 
 void Transform::NotifyChanged()
 {
-	if (m_onChanged)
-	{
-		m_onChanged();
-	}
+    if (m_onChanged)
+    {
+        m_onChanged();
+    }
 }
