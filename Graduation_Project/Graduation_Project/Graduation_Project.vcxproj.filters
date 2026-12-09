@@ -46,11 +46,17 @@
     <Filter Include="Transform">
       <UniqueIdentifier>{2842cde5-993c-4bd6-a108-0ab3dfdcb20c}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Matrix4x4">
+    <Filter Include="Math">
+      <UniqueIdentifier>{f9840b61-3dc3-4469-b5c0-6b550baca398}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Math\Matrix4x4">
       <UniqueIdentifier>{c5408971-7199-4bb5-8e64-511877fd38f2}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Vector3">
+    <Filter Include="Math\Vector3">
       <UniqueIdentifier>{a383a4a0-ed89-430f-8b84-c20319b673af}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Math\Quaternion">
+      <UniqueIdentifier>{af16173c-4226-4218-9795-d9ff084d3cc4}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -79,13 +85,16 @@
       <Filter>Scene</Filter>
     </ClCompile>
     <ClCompile Include="Matrix4x4.cpp">
-      <Filter>Matrix4x4</Filter>
+      <Filter>Math\Matrix4x4</Filter>
     </ClCompile>
     <ClCompile Include="Vector3.cpp">
-      <Filter>Vector3</Filter>
+      <Filter>Math\Vector3</Filter>
     </ClCompile>
     <ClCompile Include="Transform.cpp">
       <Filter>Transform</Filter>
+    </ClCompile>
+    <ClCompile Include="Quaternion.cpp">
+      <Filter>Math\Quaternion</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -123,13 +132,16 @@
       <Filter>Transform</Filter>
     </ClInclude>
     <ClInclude Include="Matrix4x4.h">
-      <Filter>Matrix4x4</Filter>
+      <Filter>Math\Matrix4x4</Filter>
     </ClInclude>
     <ClInclude Include="Vector3.h">
-      <Filter>Vector3</Filter>
+      <Filter>Math\Vector3</Filter>
     </ClInclude>
     <ClInclude Include="GameObject.h">
       <Filter>GameObject</Filter>
+    </ClInclude>
+    <ClInclude Include="Quaternion.h">
+      <Filter>Math\Quaternion</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

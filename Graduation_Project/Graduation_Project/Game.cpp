@@ -36,6 +36,23 @@ bool Game::Initialize()
         worldPosition.z
     );
 
+    // Y軸90度回転・2倍拡大の行列を作成
+    Matrix4x4 matrix = Matrix4x4::CreateTransform(
+        {},
+        { 0.0f, 1.5707963f, 0.0f },
+        { 2.0f, 2.0f, 2.0f }
+    );
+
+    // ローカルX方向をワールド方向へ変換
+    Vector3 direction = matrix.TransformDirection({ 1.0f, 0.0f, 0.0f });
+
+    printfDx(
+        "Direction: X=%f, Y=%f, Z=%f\n",
+        direction.x,
+        direction.y,
+        direction.z
+    );
+
     return true;
 }
 
