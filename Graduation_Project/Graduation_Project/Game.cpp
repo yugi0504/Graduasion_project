@@ -1,5 +1,6 @@
 #include "Game.h"
 #include "GameObject.h"
+#include "Quaternion.h"
 #include "Scene.h"
 
 #include <memory>
@@ -9,48 +10,50 @@
 
 bool Game::Initialize()
 {
-    // 親オブジェクトを作成
-    auto parent = std::make_unique<GameObject>("Parent");
+    // Y軸90度の回転を設定
+    Vector3 eulerAngles = {
+        0.0f,
+        1.5707963f,
+        0.0f
+    };
 
-    // 子オブジェクトを作成
-    auto child = std::make_unique<GameObject>("Child");
+    // 従来の方法で回転行列を生成
+    Matrix4x4 oldMatrix = Matrix4x4::CreateRotationY(eulerAngles.y);
 
-    // 親のTransformを設定
-    parent->GetTransform().SetPosition({ 10.0f, 0.0f, 0.0f });
-    parent->GetTransform().SetRotation({ 0.0f, 1.5707963f, 0.0f });
-    parent->GetTransform().SetScale({ 2.0f, 2.0f, 2.0f });
+    // Quaternionに変換
+    Quaternion rotation = Quaternion::FromEuler(eulerAngles);
 
-    // 子のTransformを設定
-    child->GetTransform().SetPosition({ 5.0f, 0.0f, 0.0f });
+    // Quaternionから回転行列を生成
+    Matrix4x4 quaternionMatrix = rotation.ToMatrix();
 
-    // 親子関係を構築
-    parent->AddChild(std::move(child));
+    // 同じ方向ベクトルを変換
+    Vector3 oldResult =
+        oldMatrix.TransformDirection({ 1.0f, 0.0f, 0.0f });
 
-    // ワールド座標を取得
-    Vector3 worldPosition = parent->GetChildren()[0]->GetWorldPosition();
+    Vector3 quaternionResult =
+        quaternionMatrix.TransformDirection({ 1.0f, 0.0f, 0.0f });
 
+    // 結果を表示
     printfDx(
-        "World Position: X=%f, Y=%f, Z=%f\n",
-        worldPosition.x,
-        worldPosition.y,
-        worldPosition.z
+        "Old: X=%f Y=%f Z=%f\n",
+        oldResult.x,
+        oldResult.y,
+        oldResult.z
     );
 
-    // Y軸90度回転・2倍拡大の行列を作成
-    Matrix4x4 matrix = Matrix4x4::CreateTransform(
-        {},
-        { 0.0f, 1.5707963f, 0.0f },
-        { 2.0f, 2.0f, 2.0f }
+    printfDx(
+        "Quaternion: X=%f Y=%f Z=%f\n",
+        quaternionResult.x,
+        quaternionResult.y,
+        quaternionResult.z
     );
 
-    // ローカルX方向をワールド方向へ変換
-    Vector3 direction = matrix.TransformDirection({ 1.0f, 0.0f, 0.0f });
-
     printfDx(
-        "Direction: X=%f, Y=%f, Z=%f\n",
-        direction.x,
-        direction.y,
-        direction.z
+        "Quaternion: x=%f y=%f z=%f w=%f\n",
+        rotation.x,
+        rotation.y,
+        rotation.z,
+        rotation.w
     );
 
     return true;
